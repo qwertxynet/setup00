@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Standard, Premium and Exclusive two-monitor streaming and recording PC setups.">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>Streaming Rig Tiers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: spec-sheet page — tier comparison strip, desk diagram, then a tabbed parts list with a live total. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #141821;
+  --muted: #5a6273;
+  --line: #dce1e9;
+  --accent: #2f55d4;
+  --accent-soft: #e6ecfd;
+  --owned-bg: #eaf6ee;
+  --owned-fg: #1d6a3a;
+  --warn-bg: #fff6e0;
+  --warn-fg: #6b4a00;
+  --display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1117; --surface: #161a22; --fg: #e7eaf0; --muted: #9aa3b3; --line: #29303c;
+    --accent: #84a0ff; --accent-soft: #1c2440; --owned-bg: #14281c; --owned-fg: #8fd8a8;
+    --warn-bg: #2b2412; --warn-fg: #f0d58c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161a22; --fg: #e7eaf0; --muted: #9aa3b3; --line: #29303c;
+  --accent: #84a0ff; --accent-soft: #1c2440; --owned-bg: #14281c; --owned-fg: #8fd8a8;
+  --warn-bg: #2b2412; --warn-fg: #f0d58c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-stretch: 108%; font-weight: 700; }
+h3 { font-size: 1.15rem; font-stretch: 105%; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+header { display: grid; gap: 14px; }
+header .lede { max-width: 65ch; color: var(--muted); font-size: 1.05rem; }
+.notice { background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; padding: 14px 16px; max-width: 80ch; font-size: 14px; }
+section { display: grid; gap: 18px; }
+
+/* owned gear */
+.owned { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.owned-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+.owned-item .tag { justify-self: start; background: var(--owned-bg); color: var(--owned-fg); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+.owned-item p { color: var(--muted); font-size: 14px; max-width: 60ch; }
+
+/* tier strip */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; align-content: start; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .15s; }
+.tier:hover { border-color: var(--accent); }
+.tier:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tier[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tier-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; }
+.bars i { width: 5px; border-radius: 2px; background: var(--line); }
+.bars i:nth-child(1) { height: 7px; } .bars i:nth-child(2) { height: 12px; } .bars i:nth-child(3) { height: 18px; }
+.bars i.on { background: var(--accent); }
+.total { font-family: var(--display); font-stretch: 100%; font-weight: 800; font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+.target { font-size: 13px; color: var(--muted); }
+.specs { display: grid; gap: 6px; margin: 0; }
+.specs div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; font-size: 13.5px; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; font-weight: 500; }
+.bestfor { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* desk diagram */
+.desk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.desk svg { width: 100%; height: auto; display: block; }
+.desk svg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.desk svg .lbl { fill: var(--fg); font-family: var(--body); font-weight: 600; font-size: 13px; }
+.roles { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.roles li { display: grid; gap: 2px; }
+.roles b { font-family: var(--display); font-stretch: 105%; }
+.roles span { color: var(--muted); font-size: 14px; }
+
+/* parts list */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { font: 600 14px var(--body); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.cat { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+td .pick { font-weight: 600; }
+td .detail { color: var(--muted); font-size: 13px; }
+td.price { text-align: right; white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+th.price { text-align: right; }
+tr.hero td { background: var(--accent-soft); }
+tr.own td.price { color: var(--owned-fg); }
+.side { display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; }
+.sum-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.sum-row.big { font-family: var(--display); font-weight: 800; font-size: 1.45rem; border-top: 1px solid var(--line); padding-top: 10px; }
+.addon { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; font-size: 14px; cursor: pointer; }
+.addon input { margin-top: 3px; accent-color: var(--accent); }
+.addon small { display: block; color: var(--muted); font-size: 12.5px; }
+.alt { font-size: 13.5px; color: var(--muted); }
+.alt b { color: var(--fg); font-weight: 600; }
+
+/* notes */
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin: 0; padding: 0; list-style: none; }
+.notes li { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.notes b { font-family: var(--display); font-stretch: 104%; }
+.notes span { color: var(--muted); font-size: 14px; max-width: 60ch; }
+.checklist { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 70ch; }
+.sources { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.sources a { color: var(--accent); }
+
+@media (max-width: 880px) {
+  .tiers, .owned { grid-template-columns: minmax(0, 1fr); }
+  .desk, .panel { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Streaming &amp; recording rig · prices checked Nov 28, 2026</span>
+    <h1>Streaming Rig Tiers</h1>
+    <p class="lede">Three two-monitor setups for streaming and recording reaction content and playing PC games. Each one is a prebuilt PC plus the desk gear needed to go live, built around the client's own Sony ZV-E1 and Shure SM7B. YouTube is the main platform, simulcast to Twitch.</p>
+    <p class="notice"><b>Prices are moving fast.</b> A global memory shortage has pushed PC and graphics card prices well above launch prices, and some figures here are Black Friday sale prices. Budget targets are $2,000 / $3,000 / $4,000 before tax, and each tier runs a little over by agreement. Re-check every price before ordering.</p>
+  </header>
+
+  <section aria-labelledby="own-h">
+    <h2 id="own-h">Already owned by the client</h2>
+    <div class="owned">
+      <div class="owned-item">
+        <span class="tag">Owned</span>
+        <h3>Sony ZV-E1 + FE 20–70mm F4 G</h3>
+        <p>Connects to the PC over one USB-C cable and shows up in OBS as a webcam, at 1080p60 or 4K30. A dummy battery runs it on wall power for long streams. At 20mm the lens fits head and shoulders at desk distance.</p>
+      </div>
+      <div class="owned-item">
+        <span class="tag">Owned</span>
+        <h3>Shure SM7B</h3>
+        <p>A broadcast dynamic mic that ignores keyboard and room noise. It needs a lot of clean gain, so every tier includes an interface (Shure MVX2U or Elgato Wave XLR) and a heavy-duty boom arm.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cmp">
+    <h2 id="cmp">Compare the tiers</h2>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section aria-labelledby="desk-h">
+    <h2 id="desk-h">How the desk is laid out</h2>
+    <div class="desk">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Desk layout: main monitor in front of the creator with the ZV-E1 just above it, second monitor to the right, SM7B on a boom arm at the left, key lights on both sides">
+        <rect x="10" y="230" width="540" height="14" rx="4" fill="var(--line)"/>
+        <g fill="none" stroke="var(--muted)" stroke-width="2">
+          <line x1="30" y1="230" x2="30" y2="60"/><rect x="16" y="40" width="28" height="20" rx="3" fill="var(--accent-soft)"/>
+          <line x1="530" y1="230" x2="530" y2="60"/><rect x="516" y="40" width="28" height="20" rx="3" fill="var(--accent-soft)"/>
+        </g>
+        <text x="30" y="30" text-anchor="middle">light</text>
+        <text x="530" y="30" text-anchor="middle">light</text>
+        <rect x="120" y="80" width="230" height="130" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="235" y1="210" x2="235" y2="230" stroke="var(--muted)" stroke-width="4"/>
+        <text class="lbl" x="235" y="140" text-anchor="middle">Main monitor</text>
+        <text x="235" y="160" text-anchor="middle">game · fullscreen</text>
+        <rect x="216" y="50" width="38" height="24" rx="4" fill="var(--fg)"/>
+        <circle cx="235" cy="62" r="7" fill="var(--surface)"/>
+        <text x="290" y="58">ZV-E1</text>
+        <rect x="370" y="100" width="130" height="110" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>
+        <line x1="435" y1="210" x2="435" y2="230" stroke="var(--muted)" stroke-width="4"/>
+        <text class="lbl" x="435" y="145" text-anchor="middle">Second</text>
+        <text x="435" y="163" text-anchor="middle">OBS · chat</text>
+        <text x="435" y="178" text-anchor="middle">reacted video</text>
+        <polyline points="70,230 70,150 110,120" fill="none" stroke="var(--muted)" stroke-width="3"/>
+        <rect x="100" y="100" width="20" height="38" rx="8" fill="var(--fg)" transform="rotate(35 110 119)"/>
+        <text x="70" y="262" text-anchor="middle">SM7B on arm</text>
+        <rect x="290" y="218" width="44" height="12" rx="2" fill="var(--accent)"/>
+        <text x="312" y="262" text-anchor="middle">Stream Deck</text>
+      </svg>
+      <ul class="roles">
+        <li><b>Main monitor</b><span>The fast screen for the game or full-screen content. Exclusive gets an OLED; Standard and Premium use fast IPS panels.</span></li>
+        <li><b>Second monitor</b><span>OBS, chat, alerts, and the video being reacted to. Always IPS, because a static OBS window sitting on an OLED for hours can burn in.</span></li>
+        <li><b>ZV-E1 just above the main screen</b><span>On a desk-clamp arm in Premium and Exclusive, and on a small tripod behind the monitors in Standard. It's too heavy to sit on top of a monitor.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="parts-h">
+    <h2 id="parts-h">Full parts list</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Pick</th><th class="price">Est.</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <aside class="side">
+        <div class="card" id="summary"></div>
+        <div class="card">
+          <h3>Optional add-ons</h3>
+          <div id="addons" style="display:grid;gap:12px"></div>
+          <p class="alt">A desk and chair are optional and not included in any total.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="notes-h">
+    <h2 id="notes-h">Setup notes</h2>
+    <ul class="notes">
+      <li><b>ZV-E1 setup</b><span>MENU → Network → Streaming → USB Streaming, output at 1080p60. Turn on Movie Rec During Streaming for an SD-card backup, and set Auto Power OFF Temp to High so heat doesn't shut it off mid-stream.</span></li>
+      <li><b>SM7B gain</b><span>Standard's MVX2U gives 60dB and plugs straight into the mic. The Wave XLR gives 75dB, and its Wave Link software sends one mix to the stream and a different one to the headphones.</span></li>
+      <li><b>YouTube first, Twitch too</b><span>Stream to both from OBS with the Multiple RTMP outputs plugin, or through Restream, whose free plan covers two platforms.</span></li>
+      <li><b>Upload speed</b><span>Plan on 20+ Mbps upload to send both streams at once. Use wired Ethernet, not Wi-Fi.</span></li>
+      <li><b>Closed-back headphones, not speakers</b><span>Video playing through speakers leaks into the mic and doubles the audio. Every tier uses closed-back headphones.</span></li>
+      <li><b>Separate audio tracks</b><span>Record mic, game, and the reacted video on separate OBS tracks so levels can be fixed later or copyrighted audio muted.</span></li>
+      <li><b>Recordings fill drives fast</b><span>An hour of high-quality footage is roughly 20–40 GB. Premium and Exclusive add a 2TB drive, and it's Standard's first upgrade.</span></li>
+      <li><b>Black browser window in OBS</b><span>Some sites block capture. Turning off hardware acceleration in the browser usually fixes it.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="chk-h">
+    <h2 id="chk-h">Before ordering</h2>
+    <ol class="checklist">
+      <li>Re-check every price. Several are holiday sale prices.</li>
+      <li>Make sure the prebuilt has 32GB of DDR5 RAM, and 2TB of storage where possible. Some ship with 16GB.</li>
+      <li>Some budget monitors and boom arms are examples. Any model with the same spec and price works; boom arms must be rated for the SM7B's weight.</li>
+      <li>Test the internet upload speed. It needs 20+ Mbps for simulcasting.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="src-h">
+    <h3 id="src-h">Sources</h3>
+    <div class="sources">
+      <a href="https://www.sony.ca/en/electronics/support/e-mount-body-zv-e-series/zv-e1/articles/00293372" target="_blank" rel="noopener">Sony: ZV-E1 livestreaming</a>
+      <a href="https://www.tomshardware.com/desktops/gaming-pcs/best-gaming-pc-deals-prebuilts-2026" target="_blank" rel="noopener">Tom's Hardware: gaming PC deals 2026</a>
+      <a href="https://www.pcgamer.com/hardware/gaming-pcs/ive-found-these-two-32-gb-rtx-5070-gaming-pcs-going-for-usd1-700-but-its-not-the-easiest-of-choices/" target="_blank" rel="noopener">PC Gamer: 32GB RTX 5070 PCs</a>
+      <a href="https://www.pcgamer.com/hardware/gaming-pcs/whether-youre-amd-red-or-nvidia-green-we-can-all-agree-both-these-heavily-discounted-gaming-pcs-come-with-the-best-cpu-around" target="_blank" rel="noopener">PC Gamer: 9800X3D PC deals</a>
+      <a href="https://www.pcbuildhelper.com/article/best-prebuilt-gaming-pc-for-streaming" target="_blank" rel="noopener">PC Build Helper: streaming prebuilts</a>
+      <a href="https://tech-insider.org/gpu-prices-2026/" target="_blank" rel="noopener">Tech Insider: GPU prices 2026</a>
+      <a href="https://specpicks.com/buying-guide/best-1440p-240hz-gaming-monitors-2026" target="_blank" rel="noopener">SpecPicks: 1440p 240Hz monitors</a>
+      <a href="https://frontdeskreview.com/gear/stream-decks.md" target="_blank" rel="noopener">Stream Deck prices 2026</a>
+    </div>
+  </section>
+</div>
+
+<script>
+// item: [category, pick, detail, price, isPC, priceHigh]
+const OWNED = [
+  ["Camera", "Sony ZV-E1 + FE 20–70mm F4 G", "Client's own · USB-C to the PC"],
+  ["Microphone", "Shure SM7B", "Client's own"]
+];
+const TIERS = [
+  {
+    id: "standard", name: "Standard", bars: 1, target: "$2,000 target · 32GB RAM approved",
+    specs: [["PC","RTX 5070 · 32GB"],["Main screen",'27" 1440p 180Hz IPS'],["Second",'24" 1080p IPS'],["SM7B input","Shure MVX2U"],["Lighting","Budget LED pair"],["Stream Deck","None (OBS hotkeys)"]],
+    bestFor: "Getting started: smooth 1440p gaming and a clean stream.",
+    items: [
+      ["Prebuilt PC","RTX 5070 prebuilt with 32GB","e.g. MSI Codex R2 or CyberPowerPC Gamer Xtreme · RTX 5070 12GB · 32GB DDR5 · 1–2TB SSD",1550,true,1700],
+      ["Main monitor","Gigabyte GS27QA",'27" 1440p 180Hz IPS, or similar',180],
+      ["Second monitor","Acer KB242Y",'24" 1080p IPS, or similar',100],
+      ["SM7B interface","Shure MVX2U","Plugs into the mic, USB-C to the PC, 60dB gain",130],
+      ["Mic arm","Heavy-duty boom arm","Rated for the SM7B's weight",40],
+      ["Headphones","Audio-Technica ATH-M40x","Closed-back",100],
+      ["Keyboard","Logitech G413 SE","Mechanical",50],
+      ["Mouse","Logitech G305","",40],
+      ["Lighting","2× budget LED panels","Neewer",50],
+      ["ZV-E1 power","NP-FZ100 dummy battery","Runs the camera on wall power",35],
+      ["ZV-E1 cable","USB-C 3.2 (10Gbps) cable","2–3 m",15],
+      ["ZV-E1 mount","Small desk tripod","Behind the monitors",30]
+    ],
+    alt: "Uses OBS hotkeys or a free phone controller app instead of a Stream Deck. <b>First upgrade:</b> a 2TB recordings drive.",
+    tierAddons: [["drive","2TB recordings drive","NVMe SSD, first upgrade",160]]
+  },
+  {
+    id: "premium", name: "Premium", bars: 2, target: "$3,000 target · ~$3,170 approved",
+    specs: [["PC","RTX 5070 · 32GB"],["Main screen",'27" 1440p 240Hz IPS'],["Second",'27" 1440p IPS'],["SM7B input","Elgato Wave XLR"],["Lighting","Key Light Air + fill"],["Stream Deck","MK.2"]],
+    bestFor: "Same PC class as Standard, with clearly better sound, light, and control.",
+    items: [
+      ["Prebuilt PC","RTX 5070 prebuilt with 32GB","Same class as Standard · RTX 5070 12GB · 32GB DDR5",1550,true,1700],
+      ["Main monitor","Gigabyte M27Q X or KTC H27E6S",'27" 1440p 240Hz IPS · $300–400',300],
+      ["Second monitor","Dell S2725DS",'27" 1440p IPS',200],
+      ["Monitor arm","Budget dual monitor arm","",60],
+      ["ZV-E1 mount","Desk-clamp camera arm","Camera just above the main screen",50],
+      ["SM7B interface","Elgato Wave XLR","75dB gain, tap-to-mute, Wave Link mixer",160],
+      ["Mic arm","Heavy-duty boom arm","Rated for the SM7B's weight",40],
+      ["Headphones","Audio-Technica ATH-M50x","Closed-back",150],
+      ["Keyboard","HyperX Alloy Origins Core","Mechanical, tenkeyless",90],
+      ["Mouse","Logitech G502 X","",80],
+      ["Stream Deck","Elgato Stream Deck MK.2","15 keys",150],
+      ["Lighting","Elgato Key Light Air + budget fill","",160],
+      ["Recordings drive","2TB NVMe SSD","",160],
+      ["ZV-E1 power + cable","Dummy battery + USB-C 3.2 cable","",50]
+    ],
+    alt: "Can grow into Exclusive later by adding the OLED, the faster PC, and the second key light.",
+    tierAddons: []
+  },
+  {
+    id: "exclusive", name: "Exclusive", bars: 3, target: "$4,000 target · ~$4,390 approved",
+    specs: [["PC","9800X3D · RTX 5070 Ti"],["Main screen",'27" 1440p 240Hz OLED'],["Second",'27" 1440p IPS'],["SM7B input","Elgato Wave XLR"],["Lighting","2× Key Light Air"],["Stream Deck","Stream Deck +"]],
+    bestFor: "The best-looking stream and fastest gaming within the budget.",
+    items: [
+      ["Prebuilt PC","Skytech King 95 / Blaze5 / O11V","Ryzen 7 9800X3D · RTX 5070 Ti 16GB · 32GB DDR5-6000 · 850W Gold",2000,true,2300],
+      ["Main monitor","ASUS ROG Strix XG27AQDMG or MSI MAG 271QPX",'27" 1440p 240Hz OLED, ~$550 model',550],
+      ["Second monitor","Dell S2725DS",'27" 1440p IPS',200],
+      ["Monitor arm","Budget dual monitor arm","",60],
+      ["ZV-E1 mount","Desk-clamp camera arm","",50],
+      ["SM7B interface","Elgato Wave XLR","75dB gain, tap-to-mute, Wave Link mixer",160],
+      ["Mic arm","RØDE PSA1","",100],
+      ["Headphones","Beyerdynamic DT 770 Pro","Closed-back, comfortable for long sessions",160],
+      ["Keyboard","Logitech G Pro X TKL","Mechanical",200],
+      ["Mouse","Logitech G Pro X Superlight 2","",160],
+      ["Stream Deck","Elgato Stream Deck +","Dials for audio levels",180],
+      ["Lighting","2× Elgato Key Light Air","",260],
+      ["Recordings drive","2TB NVMe SSD","",160],
+      ["ZV-E1 power + cable","Dummy battery + USB-C 3.2 cable","",50]
+    ],
+    alt: "<b>Fallback PC:</b> the CyberPowerPC Gamer Supreme has the same 9800X3D, 5070 Ti and 32GB, and has sold for about $1,700. It would bring this tier to about $3,990.",
+    tierAddons: []
+  }
+];
+const SHARED_ADDONS = [
+  ["ups","UPS battery backup","CyberPower CP1500PFCLCD. A power blip won't kill a stream.",230],
+  ["panels","Acoustic panels","Less room echo, even with the SM7B",120]
+];
+
+const fmt = n => "$" + n.toLocaleString("en-US");
+const lo = t => t.items.reduce((s, i) => s + i[3], 0);
+const hi = t => t.items.reduce((s, i) => s + (i[5] || i[3]), 0);
+const range = (a, b) => a === b ? "~" + fmt(a) : "~" + fmt(a) + "–" + fmt(b).slice(1);
+let current = "premium";
+const picked = {};
+try { Object.assign(picked, JSON.parse(localStorage.getItem("rig-addons-v2") || "{}")); } catch (e) {}
+try { current = localStorage.getItem("rig-tier") || current; } catch (e) {}
+if (!TIERS.some(t => t.id === current)) current = "premium";
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+function renderStrip() {
+  document.getElementById("tiers").innerHTML = TIERS.map(t => `
+    <button class="tier" type="button" data-tier="${t.id}" aria-pressed="${t.id === current}">
+      <div class="tier-head">
+        <h3>${t.name}</h3>
+        <span class="bars" aria-hidden="true">${[1,2,3].map(n => `<i class="${n <= t.bars ? "on" : ""}"></i>`).join("")}</span>
+      </div>
+      <div><div class="total">${range(lo(t), hi(t))}</div><span class="target">${t.target}</span></div>
+      <dl class="specs">${t.specs.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <p class="bestfor">${t.bestFor}</p>
+    </button>`).join("");
+  document.querySelectorAll(".tier").forEach(b => b.addEventListener("click", () => {
+    select(b.dataset.tier);
+    document.getElementById("parts-h").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }));
+}
+
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = TIERS.map(t =>
+    `<button class="tab" role="tab" id="tab-${t.id}" data-tier="${t.id}" aria-selected="${t.id === current}">${t.name}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => select(b.dataset.tier)));
+}
+
+function renderPanel() {
+  const t = TIERS.find(x => x.id === current);
+  const rows = t.items.map(([cat, pick, detail, price, isPC, high]) => `
+    <tr class="${isPC ? "hero" : ""}">
+      <td class="cat">${cat}</td>
+      <td><div class="pick">${esc(pick)}</div>${detail ? `<div class="detail">${esc(detail)}</div>` : ""}</td>
+      <td class="price">${high ? fmt(price) + "–" + fmt(high).slice(1) : fmt(price)}</td>
+    </tr>`);
+  const owned = OWNED.map(([cat, pick, detail]) => `
+    <tr class="own">
+      <td class="cat">${cat}</td>
+      <td><div class="pick">${esc(pick)}</div><div class="detail">${esc(detail)}</div></td>
+      <td class="price">Owned</td>
+    </tr>`);
+  rows.splice(1, 0, ...owned);
+  document.getElementById("rows").innerHTML = rows.join("");
+  const addons = [...t.tierAddons, ...SHARED_ADDONS];
+  document.getElementById("addons").innerHTML = addons.map(([id, name, note, price]) => `
+    <label class="addon" for="add-${id}">
+      <input type="checkbox" id="add-${id}" data-id="${id}" ${picked[id] ? "checked" : ""}>
+      <span>${esc(name)}<small>${esc(note)}</small></span>
+      <span class="mono">${fmt(price)}</span>
+    </label>`).join("");
+  document.querySelectorAll("#addons input").forEach(i => i.addEventListener("change", () => {
+    picked[i.dataset.id] = i.checked;
+    try { localStorage.setItem("rig-addons-v2", JSON.stringify(picked)); } catch (e) {}
+    renderSummary();
+  }));
+  renderSummary();
+}
+
+function renderSummary() {
+  const t = TIERS.find(x => x.id === current);
+  const addons = [...t.tierAddons, ...SHARED_ADDONS].filter(a => picked[a[0]]);
+  const extra = addons.reduce((s, a) => s + a[3], 0);
+  const pc = t.items[0];
+  document.getElementById("summary").innerHTML = `
+    <span class="eyebrow">${t.name} tier</span>
+    <div class="sum-row"><span>Prebuilt PC</span><span class="mono">${fmt(pc[3])}–${fmt(pc[5]).slice(1)}</span></div>
+    <div class="sum-row"><span>Monitors &amp; gear</span><span class="mono">${fmt(lo(t) - pc[3])}</span></div>
+    <div class="sum-row"><span>Camera &amp; mic</span><span class="mono">Owned</span></div>
+    <div class="sum-row"><span>Add-ons (${addons.length})</span><span class="mono">${fmt(extra)}</span></div>
+    <div class="sum-row big"><span>Total</span><span>${range(lo(t) + extra, hi(t) + extra)}</span></div>
+    <span class="target">${t.target} · before tax</span>
+    <p class="alt">${t.alt}</p>`;
+}
+
+function select(id) {
+  current = id;
+  try { localStorage.setItem("rig-tier", id); } catch (e) {}
+  document.querySelectorAll(".tier").forEach(b => b.setAttribute("aria-pressed", b.dataset.tier === id));
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tier === id));
+  renderPanel();
+}
+
+renderStrip(); renderTabs(); renderPanel();
+</script>
+</body>
+</html>
